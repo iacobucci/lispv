@@ -39,5 +39,7 @@
 			a0 is the function return register, a1...a7 are arguments
 			[ ] bring back the madness
 		[x] save registers in function call
-[ ] components library
 [ ] frontend
+	[ ] fix register names and aliases
+	[ ] signal assembly store on assembly manual change
+	[ ] make it a little less hurting on the eyes

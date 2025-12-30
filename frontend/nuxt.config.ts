@@ -1,6 +1,14 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  compatibilityDate: '2025-07-15',
-  devtools: { enabled: true },
-  modules: ['@pinia/nuxt']
+	compatibilityDate: '2025-07-15',
+	devtools: { enabled: true },
+	modules: ['@pinia/nuxt'],
+	ssr: false,
+	app: {
+		baseURL: "/lispv/",
+		buildAssetsDir: "_nuxt",
+	},
+	nitro: {
+		preset: "github-pages",
+	},
 })
