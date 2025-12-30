@@ -28,10 +28,15 @@ function step() {
 	simulatorStore.update();
 }
 
+function assemble() {
+	assemblyStore.assemble();
+}
+
 </script>
 
 <template>
 	<textarea rows="10" cols="60" name="text" placeholder="Enter assembly" v-model="assembly"></textarea>
+	<button @click="assemble">assemble</button>
 	<button @click="execute">execute</button>
 	<button @click="step">step</button>
 </template>

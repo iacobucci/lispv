@@ -17,7 +17,7 @@ function run() {
 
 function compile() {
 	compiler = new Compiler(text.value);
-	assemblyStore.setAssembly(compiler.compile())
+	assemblyStore.setLines(compiler.compile());
 }
 
 </script>

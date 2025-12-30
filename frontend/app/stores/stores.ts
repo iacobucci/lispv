@@ -15,8 +15,11 @@ export const useAssemblyStore = defineStore("assembly", {
 		version: 0,
 	}),
 	actions: {
-		setAssembly(lines: string[]) {
-			const as = new Assembler(lines);
+		setLines(lines: string[]) {
+			this.lines = lines;
+		},
+		assemble() {
+			const as = new Assembler(this.lines);
 			as.parse();
 			this.lines = as.lines;
 			this.version++;
