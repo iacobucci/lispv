@@ -202,6 +202,8 @@ Functions can define functions at runtime. Some kind of [currying](https://en.wi
 (created 200) ;; = 250
 ```
 
+Check out [`./sketch/interpreter.ts`](./sketch/interpreter.ts) for getting started.
+
 ### Compiler
 
 The compiler works with an extended environment, that _keeps track of the registers_ to which the variables and literal numbers will be assigned. It doesn't support all the features of the interpreter: no passing functions as arguments and no function definition at runtime. To be fair, whatever else is supported is a bit buggy and couldn't cope with a program bigger than a trivial example.
@@ -295,6 +297,8 @@ And here is the assembly generated, with helpful indentation:
 ```
 
 After execution the register `a0` will hold the decimal value `15`.
+
+Check out [`./sketch/compiler.ts`](./sketch/compiler.ts) for getting started.
 
 # Future extensions
 
