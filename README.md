@@ -138,7 +138,7 @@ The _Lots of Irritating Silly Parentheses_ (LISP) grammar is defined in `src/lan
 - an `APPLICATION` is comprised of an `OPERATION` followed by zero or more `EXPRESSION`s.
 - an `OPERATION` can be a primitive operation, a literal such as `+`, `-`, `if`..., or a user defined function that is a `VARIABLE`.
 
-And this is all that is defined at a grammatical level. The parsed `Ast` is then cleaned to have the irritating parentheses and spaces wiped, the numbers and variables collapsed into single nodes and `OPERATION`s simplified to their `APPLICATION`. Every other syntax check is done at the time of interpretation or compilation of the language, for example the definition of new functions, that takes form like: `(defun sum (args a b) (+ a b))`.
+And this is all that is defined at a grammatical level. The parsed `Ast` is then cleaned to have the irritating parentheses and spaces wiped, the numbers and variables collapsed into single nodes and `OPERATION`s simplified to their `APPLICATION`. Every other syntax check is done at the time of interpretation or compilation. Take a look at the definition of new functions: it is of the form `(defun sum (args a b) (+ a b))` where `sum` is the name of the function, `a` and `b` are its arguments and `(+ a b)` is the definition. The validity of the definition is not a matter of the grammar.
 
 A rule of the grammar can be associated to a class that extends `Evaluable`. The parameter `evaluableType: typeof Evaluable` is passed all the way to the corresponding node of the `Ast`, so the node can be _evaluated_ and _compiled_ in accordance with the behaviour defined in the relative `evaluableType` class.
 
@@ -167,7 +167,16 @@ export class ENumber extends Evaluable {
 }
 ```
 
-The environment of the language includes:
+The semantics of the lispv language are of a somewhat pure functional programming language:
+
+- the language is only made of expressions.
+- no loops or statements!
+- the provided `if` is an expression, that takes the form of `if (condition expression) (expression if true) (expression if false)`
+- in the interpreted version functions are [first-class-citizens](https://en.wikipedia.org/wiki/First-class_citizen).
+- functions are defined by only one expression.
+- lexical scopes are isolated, except for...
+
+**The environment is mutable**. At an implementational level, the environment of the language includes:
 
 - a _stack_ structure for variables, to isolate lexical scopes.
 - a registry for functions, that holds their `FunctionDefinition`, which is comprised of the name, the parameters and the definition of the function.
@@ -312,7 +321,13 @@ This project was brought forwards for learning purposes. There is room for many 
 - [ ] the parser library should allow the programmer to easily specify _NOT_ rules.
 - [ ] the code is already commented in part, but it should have some more clarifications and some parts should be refactored to the overall style.
 - [ ] the compiled code should follow the official [ABI](https://riscv.org/wp-content/uploads/2024/12/riscv-calling.pdf).
+- [ ] experiments should be done with heap data management.
 - [ ] the compiler's weaknesses should be covered.
+- [ ] lambda (anonymous) functions should be implemented, and should replace the `defun` functions to fit a pure functional style.
+- [ ] different data types should be available, other than integers:
+	- [ ] floating point numbers.
+	- [ ] functions, in the compiled version.
+	- [ ] most importantly lists, that kind of gave the language its name.
 
 # References
 
