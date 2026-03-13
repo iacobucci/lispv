@@ -14,8 +14,9 @@ import { Interpreter } from "../src/lang/interpreter"
 
 export function main() {
 	let source = `
-		(defun triangular (args a) (if (a) (+ a (triangular (+ a (- 1) )) ) (0) ) )
-		(triangular 5)
+(defun times (args a b) (if (b) (+ a (times a (+ b (- 1))) ) (0) ))
+(defun fact (args a) (if (a) (times a (fact (+ a (- 1))) ) (1) ))
+(fact 4)
 	`
 
 	Compiler.toggleIndentation();
@@ -29,7 +30,7 @@ export function main() {
 
 	as.parse();
 
-	as.log({hidePrologue: true, lineAddress: true});
+	as.log({ hidePrologue: true, lineAddress: true });
 
 	Pipeline.run();
 
@@ -40,5 +41,5 @@ export function main() {
 	console.log(i.run());
 
 	console.log(Registers.parse("a0").value == i.run());
-	
+
 }

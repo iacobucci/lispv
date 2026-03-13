@@ -9,10 +9,19 @@ import { Assembler } from "../../../src/riscv/assembler";
 import { Registers } from "../../../src/riscv/register"
 import { ProgramCounter } from "../../../src/riscv/programCounter"
 
+export interface LinesStore {
+	setLines(lines: string[]): void
+}
+
 export const useLispStore = defineStore("lisp", {
 	state: () => ({
 		lines: [] as string[],
 	}),
+	actions: {
+		setLines(lines: string[]) {
+			this.lines = lines;
+		},
+	}
 });
 
 export const useAssemblyStore = defineStore("assembly", {

@@ -2,13 +2,11 @@
 </script>
 
 <template>
-	<table class="registers">
+	<table>
 		<ProgramCounterInspector></ProgramCounterInspector>
-		<tr v-for="row in 4" :key="row" style="">
-			<td v-for="col in 8" :key="col">
-				<RegisterInspector :index="(row - 1) * 8 + (col - 1)"></RegisterInspector>
-			</td>
-		</tr>
+		<div class="grid grid-cols-8 gap-2">
+			<RegisterInspector v-for="i in 32" :key="i" :index="i - 1" />
+		</div>
 		<MemoryInspector></MemoryInspector>
 	</table>
 </template>

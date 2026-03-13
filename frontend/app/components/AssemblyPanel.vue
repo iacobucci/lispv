@@ -43,7 +43,7 @@ function resetpc() {
 	<button @click="assemble">assemble</button>
 	<button @click="execute">execute</button>
 	<button @click="step">step</button>
-	<button @click="resetpc">reset pc</button>
+	<button @click="resetpc">reset</button>
 </template>
 
 <style scoped></style>

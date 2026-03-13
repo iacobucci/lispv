@@ -3,12 +3,22 @@
 import { Interpreter } from "../../../src/lang/interpreter"
 import { Compiler } from "../../../src/lang/compiler"
 
+let lispStore = useLispStore();
+let assemblyStore = useAssemblyStore();
+
 let interpreter: Interpreter;
 let compiler: Compiler;
 
-let text = ref<string>("");
+let text = computed<string>({
+	get() {
+		return lispStore.lines.join("\n");
+	},
+	set(value: string) {
+		lispStore.lines = value.split("\n");
+	}
+})
+
 let result = ref<number>();
-let assemblyStore = useAssemblyStore();
 
 function run() {
 	interpreter = new Interpreter(text.value);
@@ -16,8 +26,9 @@ function run() {
 }
 
 function compile() {
-	compiler = new Compiler(text.value);
-	assemblyStore.setLines(compiler.compile());
+	compiler = new Compiler(text.value.split("\n"));
+	let compiled = compiler.compile();
+	assemblyStore.setLines(compiled);
 }
 
 </script>

@@ -3,17 +3,13 @@ import { ref, watch } from "vue";
 
 let selected = ref<string>("");
 
+let lispStore = useLispStore();
 let assemblyStore = useAssemblyStore();
 
-enum ExampleWhere {
-	LISP,
-	ASSMEBLY
-};
-
-let examples: Map<string, { where: ExampleWhere, content: string[] }> = new Map();
+let examples: Map<string, { where: LinesStore, content: string[] }> = new Map();
 
 examples.set("fibonacci", {
-	where: ExampleWhere.ASSMEBLY, content: ["# fibonacci",
+	where: assemblyStore, content: ["# fibonacci",
 		" addi i10, i0, 0",
 		" addi i11, i0, 1",
 		" addi i1, i0, 40 # i1 = 40",
@@ -27,30 +23,30 @@ examples.set("fibonacci", {
 });
 
 examples.set("triangular", {
-	where: ExampleWhere.LISP, content:
+	where: lispStore, content:
 		["(defun triangular (args a) (if (a) (+ a (triangular (+ a (- 1) )) ) (0) ) )", "(triangular 5)"]
 });
 
 examples.set("fact-4", {
-	where: ExampleWhere.LISP, content: ["(defun times (args a b) (if (greater b 0) (+ a (times a (+ b (- 1))) ) (0) ))",
-		"(defun fact (args a) (if (greater a 0) (times a (fact (+ a (- 1))) ) (1) ))",
+	where: lispStore, content: ["(defun times (args a b) (if (b) (+ a (times a (+ b (- 1))) ) (0) ))",
+		"(defun fact (args a) (if (a) (times a (fact (+ a (- 1))) ) (1) ))",
 		"(fact 4)"]
 });
 
 examples.set("fact-8", {
-	where: ExampleWhere.LISP, content: ["(defun times (args a b) (if (greater b 0) (+ a (times a (+ b (- 1))) ) (0) ))",
-		"(defun fact (args a) (if (greater a 0) (times a (fact (+ a (- 1))) ) (1) ))",
+	where: lispStore, content: ["(defun times (args a b) (if (b) (+ a (times a (+ b (- 1))) ) (0) ))",
+		"(defun fact (args a) (if (a) (times a (fact (+ a (- 1))) ) (1) ))",
 		"(fact 8)"]
 });
 
 examples.set("functs-as-args", {
-	where: ExampleWhere.LISP, content: ["(defun plus (args a b) (+ a b))",
+	where: lispStore, content: ["(defun plus (args a b) (+ a b))",
 		"(defun apply (args a b c) (a b c))",
 		"(apply plus 2 3)"]
 });
 
 examples.set("closures", {
-	where: ExampleWhere.LISP, content: ["(defun create (args x) (defun created (args y) (+ x y)) )",
+	where: lispStore, content: ["(defun create (args x) (defun created (args y) (+ x y)) )",
 		"(create 50)",
 		"(created 200)"]
 })
@@ -59,9 +55,7 @@ watch(selected, (value) => {
 	let example = examples.get(value);
 	if (!example)
 		return;
-	if (example.where == ExampleWhere.ASSMEBLY) {
-		assemblyStore.setLines(example.content);
-	}
+	example.where.setLines(example.content);
 });
 
 
