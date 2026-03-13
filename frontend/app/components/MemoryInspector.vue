@@ -7,7 +7,7 @@ const simulatorStore = useSimulatorStore();
 	<div class="mt-8 border-t border-neutral-800 pt-6">
 		<h3 class="text-xs font-bold text-neutral-500 uppercase tracking-widest mb-3 flex items-center gap-2">
 			<span class="w-1 h-1 bg-amber-500 rounded-full"></span>
-			Data Memory
+			Memory inspector
 		</h3>
 		<div v-if="simulatorStore.memory.length > 0" class="bg-neutral-950 border border-neutral-800 rounded-lg overflow-hidden">
 			<div class="max-h-96 overflow-y-auto scrollbar-thin scrollbar-thumb-neutral-700 scrollbar-track-transparent">

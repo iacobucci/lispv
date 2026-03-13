@@ -1,5 +1,7 @@
 # Lispv - a didactic lisp-like language that compiles to rv32i assembly
 
+<a href="https://iacobucci.github.io/lispv"><img src="./res/screen.png"></img></a>
+
 This is a Typescript project and is comprised of 4 main packages:
 
 - `src/riscv`: an implementation of a simulator for a riscv cpu.
