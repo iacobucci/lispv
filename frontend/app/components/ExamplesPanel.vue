@@ -62,10 +62,11 @@ watch(selected, (value) => {
 </script>
 
 <template>
-	<div>
-		<label for="examples">Load an example:</label>
+	<div class="flex items-center space-x-3 bg-neutral-800/50 p-1.5 rounded-lg border border-neutral-700">
+		<label for="examples" class="text-xs font-medium text-neutral-400 px-2 uppercase tracking-tight">Load:</label>
 
-		<select id="examples" name="examples" v-model="selected">
+		<select id="examples" name="examples" v-model="selected" class="bg-neutral-900 text-sm text-neutral-200 border-none rounded focus:ring-1 focus:ring-indigo-500 py-1 pl-3 pr-8 cursor-pointer appearance-none transition-colors hover:bg-neutral-950">
+			<option value="" disabled>Choose an example...</option>
 			<option value="fibonacci">Fibonacci (assembly)</option>
 			<option value="triangular">Triangular numbers</option>
 			<option value="fact-4">Factorial of 4</option>

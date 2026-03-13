@@ -222,4 +222,15 @@ export abstract class Memory {
 			}
 		}
 	}
+
+	static getCells() {
+		return Array.from(Memory.cells.entries()).sort((a, b) => unsigned(a[0]) - unsigned(b[0])).map(([addr, value]) => {
+			let disassembled = "";
+			try {
+				let i: Instruction = Instruction.decode(value);
+				disassembled = i.disassemble();
+			} catch (e) { }
+			return { addr, value, disassembled };
+		});
+	}
 }

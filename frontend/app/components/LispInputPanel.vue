@@ -34,10 +34,35 @@ function compile() {
 </script>
 
 <template>
-	<textarea rows="10" cols="60" name="text" placeholder="Enter text" v-model="text"></textarea>
-	<button @click="run">run</button>
-	<button @click="compile">compile</button>
-	<div>{{result}}</div>
+	<div class="space-y-4">
+		<textarea 
+			rows="10" 
+			class="w-full bg-neutral-950 text-emerald-400 font-mono text-sm p-4 rounded-lg border border-neutral-800 focus:ring-2 focus:ring-indigo-500/50 focus:border-blue-500 outline-none transition-all placeholder:text-neutral-700" 
+			name="text" 
+			placeholder="Enter Lisp code here..." 
+			v-model="text"
+		></textarea>
+		
+		<div class="flex items-center gap-3">
+			<button 
+				@click="run" 
+				class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold rounded-lg transition-colors shadow-lg shadow-indigo-900/20 active:scale-95 flex items-center gap-2"
+			>
+				<span class="opacity-70">▶</span> Run Interpreter
+			</button>
+			<button 
+				@click="compile" 
+				class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold rounded-lg transition-colors shadow-lg shadow-indigo-900/20 active:scale-95 flex items-center gap-2"
+			>
+				<span class="opacity-70">⚡</span> Compile to RISC-V
+			</button>
+			
+			<div v-if="result !== undefined" class="ml-auto flex items-center gap-2 px-3 py-1.5 bg-neutral-800 rounded-full border border-neutral-700">
+				<span class="text-xs text-neutral-400 font-medium">Result:</span>
+				<span class="text-sm font-bold text-emerald-400 font-mono">{{ result }}</span>
+			</div>
+		</div>
+	</div>
 </template>
 
 <style scoped></style>
