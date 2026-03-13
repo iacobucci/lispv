@@ -341,7 +341,7 @@ This project was brought forwards for learning purposes. There is room for many 
 
 I can say that this has been my first complex programming project for that it makes use of high level software engineering and low level knowledge of digital systems.
 
-I have not received help by LLMs for the organization of code nor for implementing algorithms (and it shows). The algorithms used here are unoptimized and sometimes redundant by intention. What I've wanted to achieve with this project was exploring programming languages and computer architecture, and exemplifying them in a working program.
+I have not received help by LLMs for the organization of code nor for implementing algorithms (and it shows). The algorithms used here are unoptimized and sometimes redundant by intention. What I've wanted to achieve with this project was exploring programming languages and computer architecture, and exemplifying them in a working program. The nice styling for the webapp, that is done by Gemini.
 
 I have instead conversed with ChatGPT for research purposes. One of the most fruitful chats I'm attaching [here](./notes/lispv.pdf).
 

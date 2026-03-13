@@ -15,24 +15,41 @@ const assembly = computed<string>({
 })
 
 const simulatorStore = useSimulatorStore();
+const error = ref<{ position?: number; message: string } | null>(null);
 
 function execute() {
-	Registers.clean();
-	ProgramCounter.reset();
-	Pipeline.run();
-	simulatorStore.update();
+	try {
+		error.value = null;
+		Registers.clean();
+		ProgramCounter.reset();
+		Pipeline.run();
+		simulatorStore.update();
+	} catch (e: any) {
+		error.value = { message: e.message, position: e.position };
+	}
 }
 
 function step() {
-	Pipeline.run(1);
-	simulatorStore.update();
+	try {
+		error.value = null;
+		Pipeline.run(1);
+		simulatorStore.update();
+	} catch (e: any) {
+		error.value = { message: e.message, position: e.position };
+	}
 }
 
 function assemble() {
-	assemblyStore.assemble();
+	try {
+		error.value = null;
+		assemblyStore.assemble();
+	} catch (e: any) {
+		error.value = { message: e.message, position: e.position };
+	}
 }
 
 function resetpc() {
+	error.value = null;
 	simulatorStore.reset();
 }
 
@@ -40,14 +57,13 @@ function resetpc() {
 
 <template>
 	<div class="space-y-4">
-		<textarea 
-			rows="10" 
-			class="w-full bg-neutral-950 text-amber-400 font-mono text-sm p-4 rounded-lg border border-neutral-800 focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 outline-none transition-all placeholder:text-neutral-700" 
-			name="text" 
-			placeholder="Enter RISC-V assembly here..." 
-			v-model="assembly"
-		></textarea>
-		
+		<CodeEditor 
+			v-model="assembly" 
+			language="asm" 
+			:error="error" 
+			:show-addresses="true" 
+		/>
+
 		<div class="flex flex-wrap gap-2">
 			<button 
 				@click="assemble" 
@@ -76,5 +92,6 @@ function resetpc() {
 		</div>
 	</div>
 </template>
+
 
 <style scoped></style>

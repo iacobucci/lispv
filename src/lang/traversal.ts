@@ -31,7 +31,7 @@ export class Traversal {
 
 		let result = p.parse(line);
 
-		if (result.parsed) {
+		if (result.matched && result.parsed) {
 			let ast = result.parsed.copyAsAst();
 
 			// wipe rules that were added for parsing purposes
@@ -44,6 +44,8 @@ export class Traversal {
 			ast.collapse(NUMBER, VARIABLE, FUNCTION);
 
 			return ast;
+		} else if (line.trim() !== "") {
+			throw new Error("Syntax error");
 		}
 	}
 
