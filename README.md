@@ -364,7 +364,7 @@ SUM:                                                      56  1094     245 3502
 The following code, while it makes the interpreter explode for stack overflow, compiles to 195 lines of assembly, uses 141kB of stack memory for execution... but gives the correct result!!
 
 ```lisp
-(defun times (args a b) (if (b) (+ a (times a (+ b (- 1))) ) (0) ))
+(defun times (args a b) (if (b) (+ (times a (+ b (- 1))) a ) (0) ))
 (defun fact (args a) (if (a) (times a (fact (+ a (- 1))) ) (1) ))
 (fact 8)
 ```

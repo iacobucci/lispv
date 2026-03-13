@@ -9,7 +9,7 @@ const simulatorStore = useSimulatorStore();
 </script>
 
 <template>
-	<div v-bind:class = "(index == 10)?'answer':'other'">
+	<div v-bind:class = "(index == 11)?'answer':'other'">
 		<div class="reg">
 			<div class="name">
 				i{{ index }}

@@ -223,4 +223,34 @@ describe("compiled", () => {
 
 	})
 
+	test("factorial-of-8", () => {
+		Pipeline.init();
+
+		let n = 8;
+
+		let source = `
+		(defun times (args a b) (if (b) (+ (times a (+ b (- 1))) a ) (0) ))
+		(defun fact (args a) (if (a) (times a (fact (+ a (- 1))) ) (1) ))
+		(fact ${n})
+		`
+
+		function factorial(n: number): number {
+			if (n == 0)
+				return 1;
+			return n * factorial(n - 1);
+		}
+
+		let c = new Compiler(source);
+
+		let assembly = c.compile();
+
+		let as = new Assembler(assembly);
+
+		as.parse();
+
+		Pipeline.run();
+
+		expect(Registers.parse("a0").value).toBe(factorial(n));
+	})
+
 });

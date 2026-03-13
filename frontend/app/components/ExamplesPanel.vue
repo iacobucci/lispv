@@ -28,13 +28,13 @@ examples.set("triangular", {
 });
 
 examples.set("fact-4", {
-	where: lispStore, content: ["(defun times (args a b) (if (b) (+ a (times a (+ b (- 1))) ) (0) ))",
+	where: lispStore, content: ["(defun times (args a b) (if (b) (+ (times a (+ b (- 1))) a ) (0) ))",
 		"(defun fact (args a) (if (a) (times a (fact (+ a (- 1))) ) (1) ))",
 		"(fact 4)"]
 });
 
 examples.set("fact-8", {
-	where: lispStore, content: ["(defun times (args a b) (if (b) (+ a (times a (+ b (- 1))) ) (0) ))",
+	where: lispStore, content: ["(defun times (args a b) (if (b) (+ (times a (+ b (- 1))) a ) (0) ))",
 		"(defun fact (args a) (if (a) (times a (fact (+ a (- 1))) ) (1) ))",
 		"(fact 8)"]
 });
