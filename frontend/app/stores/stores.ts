@@ -9,6 +9,12 @@ import { Assembler } from "../../../src/riscv/assembler";
 import { Registers } from "../../../src/riscv/register"
 import { ProgramCounter } from "../../../src/riscv/programCounter"
 
+export const useLispStore = defineStore("lisp", {
+	state: () => ({
+		lines: [] as string[],
+	}),
+});
+
 export const useAssemblyStore = defineStore("assembly", {
 	state: () => ({
 		lines: [] as string[],
@@ -41,6 +47,13 @@ export const useSimulatorStore = defineStore("simulator", {
 			for (let i = 0; i < 32; i++)
 				this.registers[i] = Registers.get(i).value;
 			this.pc = ProgramCounter.address;
+		},
+		reset() {
+			for (let i = 1; i < 32; i++) {
+				Registers.get(i).value = 0;
+			}
+			ProgramCounter.reset();
+			this.update();
 		}
 	},
 })

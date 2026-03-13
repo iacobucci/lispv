@@ -2,6 +2,7 @@
 </script>
 
 <template>
+	<ExamplesPanel></ExamplesPanel>
 	<LispInputPanel></LispInputPanel>
 	<AssemblyPanel></AssemblyPanel>
 	<SimulatorPanel></SimulatorPanel>

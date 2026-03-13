@@ -32,6 +32,10 @@ function assemble() {
 	assemblyStore.assemble();
 }
 
+function resetpc() {
+	simulatorStore.reset();
+}
+
 </script>
 
 <template>
@@ -39,6 +43,7 @@ function assemble() {
 	<button @click="assemble">assemble</button>
 	<button @click="execute">execute</button>
 	<button @click="step">step</button>
+	<button @click="resetpc">reset pc</button>
 </template>
 
 <style scoped></style>
